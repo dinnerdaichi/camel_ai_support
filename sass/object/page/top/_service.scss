@@ -1,0 +1,220 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Service {
+  padding-block: rclamp(120);
+  background-color: v.$color-sand;
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(72);
+  }
+
+  .Service__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: rclamp(28);
+    margin-block-start: rclamp(56);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      gap: vw-sp(16);
+      margin-block-start: vw-sp(32);
+    }
+  }
+
+  .Service__item {
+    padding-block: rclamp(36, 28);
+    padding-inline: rclamp(32, 24);
+    border-radius: rclamp(20, 16);
+    background-color: v.$color-white;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(28);
+      padding-inline: vw-sp(22);
+      border-radius: vw-sp(16);
+    }
+  }
+
+  .Service__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon number";
+    align-items: center;
+    gap: rclamp(16);
+
+    @include m.mq(sp) {
+      gap: vw-sp(14);
+    }
+  }
+
+  .Service__icon {
+    display: grid;
+    grid-area: icon;
+    place-items: center;
+    width: rclamp(64, 52);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-main-light;
+    color: v.$color-main;
+
+    @include m.mq(sp) {
+      width: vw-sp(56);
+    }
+  }
+
+  .Service__icon-svg {
+    width: 50%;
+  }
+
+  .Service__number {
+    grid-area: number;
+    justify-self: end;
+    color: v.$color-sand-dark;
+    font-family: v.$font-en;
+    font-size: rclamp(40, 32);
+    font-weight: 700;
+    line-height: 1;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(36);
+    }
+  }
+
+  .Service__label {
+    margin-block-start: rclamp(24);
+    color: v.$color-main-dark;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(20);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Service__title {
+    margin-block-start: rclamp(6);
+    font-family: v.$font-round;
+    font-size: rclamp(22, 18);
+    font-weight: 700;
+    line-height: 1.5;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(4);
+      font-size: vw-sp(20);
+    }
+  }
+
+  .Service__desc {
+    margin-block-start: rclamp(14);
+    color: v.$color-text-sub;
+    font-size: rclamp(15, 13);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(12);
+      font-size: vw-sp(14);
+    }
+  }
+
+  .Service__example {
+    margin-block-start: rclamp(20);
+    padding-block-start: rclamp(20);
+    border-block-start: 1px dashed v.$color-line;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(18);
+      padding-block-start: vw-sp(18);
+    }
+  }
+
+  .Service__example-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: rclamp(8);
+    font-size: rclamp(15, 13);
+    font-weight: 500;
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      font-size: vw-sp(14);
+    }
+
+    & + & {
+      margin-block-start: rclamp(8);
+
+      @include m.mq(sp) {
+        margin-block-start: vw-sp(8);
+      }
+    }
+  }
+
+  .Service__example-item::before {
+    content: "✓";
+    color: v.$color-accent;
+    font-weight: 700;
+  }
+
+  .Service__tool {
+    margin-block-start: rclamp(56);
+    text-align: center;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(40);
+    }
+  }
+
+  .Service__tool-title {
+    color: v.$color-text-sub;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Service__tool-list {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: center;
+    gap: rclamp(12);
+    margin-block-start: rclamp(16);
+
+    @include m.mq(sp) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: vw-sp(8);
+      margin-block-start: vw-sp(14);
+    }
+  }
+
+  .Service__tool-item {
+    padding-block: rclamp(8, 6);
+    padding-inline: rclamp(20, 14);
+    border-radius: 999px;
+    background-color: v.$color-white;
+    border: 1px solid v.$color-sand-dark;
+    font-family: v.$font-en;
+    font-size: rclamp(14, 12);
+    font-weight: 600;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(8);
+      padding-inline: vw-sp(10);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Service__tool-note {
+    margin-block-start: rclamp(14);
+    color: v.$color-text-sub;
+    font-size: rclamp(13, 12);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(12);
+      font-size: vw-sp(12);
+      text-align: start;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@use "sass:math";
+@use "variables" as v;
+
+@function strip-unit($number) {
+  @return math.div($number, ($number * 0 + 1));
+}
+
+@function rclamp($value, $minSize: null) {
+  $maxViewport: v.$projectMaxViewport;
+  $minViewport: 768;
+
+  $scale: math.div($value, $maxViewport);
+  $autoMin: $scale * $minViewport;
+  $min: $autoMin;
+  @if $minSize != null {
+    $min: $minSize;
+  }
+
+  $minRem: math.div($min, 16);
+  $scaleRem: $scale * 100;
+
+  @return max(#{$minRem}rem, #{$scaleRem}vw);
+}
+
+@function rclamp-negative($value, $valueViewport, $minSize: null) {
+  $value-rem: math.div($value, 16);
+  $start: 1440;
+  $end: 768;
+  $base: 1920;
+  $scale: math.div($value, $valueViewport);
+  $ratio: math.div($end, $base);
+  $min: $value * $ratio;
+  $min-rem: math.div($min, 16);
+  $scaleRem: $scale * 100;
+  $slope: math.div(($min-rem - $value-rem), ($start - $end)) * 100;
+  @return clamp(#{$value-rem}rem, #{$scaleRem}vw, #{$min-rem}rem);
+}
+
+@function vw-sp($px, $base: 375) {
+  $num: $px;
+  @if not math.is-unitless($px) {
+    $num: strip-unit($px);
+  }
+  $vw: math.div($num, $base) * 100;
+  @return #{$vw}vw;
+}

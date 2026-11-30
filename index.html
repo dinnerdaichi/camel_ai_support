@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMEL AI Support｜面倒な作業、AIに任せてみない？</title>
+  <meta name="description" content="CAMEL AI Supportは、AIとプログラミングで個人店・小規模事業者の面倒な業務を効率化するサービスです。問い合わせの整理や売上の集計など、毎日のちょっと面倒な仕事をラクにします。無料相談受付中。">
+  <meta property="og:title" content="CAMEL AI Support｜面倒な作業、AIに任せてみない？">
+  <meta property="og:description" content="毎日のちょっと面倒な仕事を、AIと自動化でラクにする。個人店・小規模事業者のためのAI業務サポート。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="Header js-header">
+    <div class="Header__inner">
+      <h1 class="Header__logo">
+        <a href="./" class="Header__logo-link">
+          <picture class="Header__logo-icon">
+            <img src="assets/image/camel.png" alt="">
+          </picture>
+          <span>camel <span class="Header__logo-accent">ai</span> <span class="Header__logo-sub">support</span></span>
+        </a>
+      </h1>
+
+      <nav class="Header__nav" id="global-nav">
+        <ul class="Header__nav-list">
+          <li class="Header__nav-item"><a href="#worry" class="Header__nav-link js-nav-link">お悩み</a></li>
+          <li class="Header__nav-item"><a href="#service" class="Header__nav-link js-nav-link">できること</a></li>
+          <li class="Header__nav-item"><a href="#demo" class="Header__nav-link js-nav-link">活用例</a></li>
+          <li class="Header__nav-item"><a href="#flow" class="Header__nav-link js-nav-link">導入の流れ</a></li>
+          <li class="Header__nav-item"><a href="#price" class="Header__nav-link js-nav-link">料金</a></li>
+          <li class="Header__nav-item"><a href="#faq" class="Header__nav-link js-nav-link">よくある質問</a></li>
+        </ul>
+        <div class="Header__nav-button">
+          <a href="#contact" class="Button Header__nav-cta js-nav-link">
+            <span>まずは無料で相談する</span>
+            <span class="Button__arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </nav>
+
+      <a href="#contact" class="Button Button-small Header__button">
+        <span>無料相談</span>
+        <span class="Button__arrow" aria-hidden="true"></span>
+      </a>
+
+      <button type="button" class="Header__menu js-menu" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+        <span class="Header__menu-line"></span>
+        <span class="Header__menu-line"></span>
+        <span class="Header__menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 ファーストビュー -->
+    <section class="Mv js-mv">
+      <div class="Inner Mv__inner">
+        <div class="Mv__content">
+          <p class="Mv__label">個人店・小規模事業者のための AI業務サポート</p>
+          <h2 class="Mv__title">
+            <span class="Mv__title-line">面倒な作業、</span>
+            <span class="Mv__title-line"><span class="Mv__title-accent">AIに任せて</span><br class="Sp-only">みない？</span>
+          </h2>
+          <p class="Mv__lead">毎日のちょっと面倒な仕事を、<br>AIと自動化でラクにする。</p>
+          <div class="Mv__action">
+            <a href="#contact" class="Button Mv__button">
+              <span>まずは無料で相談する</span>
+              <span class="Button__arrow" aria-hidden="true"></span>
+            </a>
+            <p class="Mv__note">「こんなことできる？」の相談だけでもOKです</p>
+          </div>
+        </div>
+
+        <div class="Mv__visual">
+          <div class="Mock Mv__mock">
+            <div class="Mock__header">
+              <span class="Mock__dot"></span>
+              <span class="Mock__dot"></span>
+              <span class="Mock__dot"></span>
+              <p class="Mock__title">お問い合わせ一覧</p>
+            </div>
+            <div class="Mock__body">
+              <ul class="Mock__list">
+                <li class="Mock__item">
+                  <p class="Mock__text">来週土曜の予約を18時に変更できますか？</p>
+                  <span class="Mock__tag Mock__tag-blue">予約変更</span>
+                </li>
+                <li class="Mock__item">
+                  <p class="Mock__text">カットとカラーの料金を知りたいです</p>
+                  <span class="Mock__tag Mock__tag-orange">料金の質問</span>
+                </li>
+                <li class="Mock__item">
+                  <p class="Mock__text">お店の近くに駐車場はありますか？</p>
+                  <span class="Mock__tag Mock__tag-green">よくある質問</span>
+                </li>
+              </ul>
+              <p class="Mock__status">
+                <span class="Mock__check" aria-hidden="true">✓</span>
+                <span>AIが3件を自動で分類しました</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 お悩み -->
+    <section class="Worry" id="worry">
+      <div class="Inner Worry__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">worry</p>
+          <h2 class="Heading__title">こんなお悩み<br class="Sp-only">ありませんか？</h2>
+        </div>
+
+        <ul class="Worry__list">
+          <li class="Worry__item js-fadeIn">
+            <span class="Worry__icon" aria-hidden="true">✓</span>
+            <p class="Worry__text">毎日の事務作業に<br class="Pc-only">時間がかかる</p>
+          </li>
+          <li class="Worry__item js-fadeIn">
+            <span class="Worry__icon" aria-hidden="true">✓</span>
+            <p class="Worry__text">問い合わせ対応が大変</p>
+          </li>
+          <li class="Worry__item js-fadeIn">
+            <span class="Worry__icon" aria-hidden="true">✓</span>
+            <p class="Worry__text">売上や顧客情報の<br class="Pc-only">管理が面倒</p>
+          </li>
+          <li class="Worry__item js-fadeIn">
+            <span class="Worry__icon" aria-hidden="true">✓</span>
+            <p class="Worry__text">SNSの投稿を考えるのが大変</p>
+          </li>
+          <li class="Worry__item js-fadeIn">
+            <span class="Worry__icon" aria-hidden="true">✓</span>
+            <p class="Worry__text">AIに興味はあるけど、<br class="Pc-only">何から始めればいいかわからない</p>
+          </li>
+        </ul>
+
+        <div class="Worry__answer js-fadeIn">
+          <p class="Worry__answer-text">そのお悩み、<span class="Worry__answer-accent">CAMEL AI Support</span>が<br>まるごとラクにします！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 できること -->
+    <section class="Service" id="service">
+      <div class="Inner Service__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">service</p>
+          <h2 class="Heading__title">CAMEL AI Support<br class="Sp-only">ができること</h2>
+          <p class="Heading__lead">ツールを紹介するだけではなく、お店の業務をしっかりヒアリング。<br class="Pc-only">今のやり方を大きく変えずに、使える仕組みをつくって導入までサポートします。</p>
+        </div>
+
+        <ul class="Service__list">
+          <li class="Service__item js-fadeIn">
+            <div class="Service__head">
+              <div class="Service__icon">
+                <svg class="Service__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                  <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                  <path d="M19 2v4h-4" />
+                  <path d="M5 22v-4h4" />
+                </svg>
+              </div>
+              <p class="Service__number">01</p>
+            </div>
+            <p class="Service__label">業務の自動化</p>
+            <h3 class="Service__title">毎日のくり返し作業を、<br>自動でおまかせ</h3>
+            <p class="Service__desc">毎日・毎月やっている決まった作業を、自動で動く仕組みに置きかえます。</p>
+            <ul class="Service__example">
+              <li class="Service__example-item">メールの自動振り分け・返信補助</li>
+              <li class="Service__example-item">問い合わせフォームの自動整理</li>
+              <li class="Service__example-item">売上・顧客データの自動集計</li>
+              <li class="Service__example-item">スプレッドシートへの自動記録</li>
+            </ul>
+          </li>
+
+          <li class="Service__item js-fadeIn">
+            <div class="Service__head">
+              <div class="Service__icon">
+                <svg class="Service__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+                  <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+                </svg>
+              </div>
+              <p class="Service__number">02</p>
+            </div>
+            <p class="Service__label">AIで業務効率化</p>
+            <h3 class="Service__title">考える・まとめる作業を、<br>AIがお手伝い</h3>
+            <p class="Service__desc">文章づくりや情報の整理など、人が時間をかけていた作業をAIで短縮します。</p>
+            <ul class="Service__example">
+              <li class="Service__example-item">問い合わせ内容の分類・要約</li>
+              <li class="Service__example-item">メールや文章の下書き作成</li>
+              <li class="Service__example-item">SNS投稿文・商品説明文の作成</li>
+              <li class="Service__example-item">議事録・報告書の作成</li>
+            </ul>
+          </li>
+
+          <li class="Service__item js-fadeIn">
+            <div class="Service__head">
+              <div class="Service__icon">
+                <svg class="Service__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M8 14l-2 2 2 2" />
+                  <path d="M16 14l2 2-2 2" />
+                </svg>
+              </div>
+              <p class="Service__number">03</p>
+            </div>
+            <p class="Service__label">専用ツールの開発</p>
+            <h3 class="Service__title">お店にぴったりの<br>便利ツールをつくります</h3>
+            <p class="Service__desc">既製品では合わない業務に、お店専用のツールやシステムを開発します。</p>
+            <ul class="Service__example">
+              <li class="Service__example-item">顧客管理ツール</li>
+              <li class="Service__example-item">予約情報の管理・通知</li>
+              <li class="Service__example-item">売上集計・業務管理ツール</li>
+              <li class="Service__example-item">外部サービスとの連携</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="Service__tool js-fadeIn">
+          <p class="Service__tool-title">主な使用ツール</p>
+          <ul class="Service__tool-list">
+            <li class="Service__tool-item">Google Apps Script</li>
+            <li class="Service__tool-item">Python</li>
+            <li class="Service__tool-item">AI API</li>
+            <li class="Service__tool-item">Google Workspace</li>
+            <li class="Service__tool-item">各種外部API</li>
+          </ul>
+          <p class="Service__tool-note">※お客様の環境や業務内容に合わせて、最適な方法を選びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 デモ・活用例 -->
+    <section class="Demo" id="demo">
+      <div class="Inner Demo__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">demo</p>
+          <h2 class="Heading__title">こんなことが<br class="Sp-only">できるようになります</h2>
+          <p class="Heading__lead">実際の活用イメージをご紹介します。</p>
+        </div>
+
+        <div class="Demo__list">
+          <!-- DEMO 01 -->
+          <article class="Demo__item js-fadeIn">
+            <div class="Demo__head">
+              <p class="Demo__number">demo 01</p>
+              <h3 class="Demo__title">問い合わせ対応の<br>手間を減らす</h3>
+              <p class="Demo__lead">届いた問い合わせをAIが読み取り、内容ごとに分類・整理。必要な情報だけを抜き出して、自動で記録します。</p>
+            </div>
+            <div class="Demo__screen">
+              <div class="Mock">
+                <div class="Mock__header">
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <p class="Mock__title">問い合わせ自動整理</p>
+                </div>
+                <div class="Mock__body">
+                  <p class="Mock__label">届いた問い合わせ</p>
+                  <p class="Mock__input">はじめまして。12月14日（土）の19時から10名で予約したいのですが、コース料理はありますか？　山田</p>
+                  <p class="Mock__arrow">AIが読み取って整理</p>
+                  <dl class="Mock__result">
+                    <div class="Mock__row">
+                      <dt class="Mock__term">分類</dt>
+                      <dd class="Mock__desc">予約・コースの相談</dd>
+                    </div>
+                    <div class="Mock__row">
+                      <dt class="Mock__term">お名前</dt>
+                      <dd class="Mock__desc">山田様</dd>
+                    </div>
+                    <div class="Mock__row">
+                      <dt class="Mock__term">希望日時</dt>
+                      <dd class="Mock__desc">12/14（土）19:00〜</dd>
+                    </div>
+                    <div class="Mock__row">
+                      <dt class="Mock__term">人数</dt>
+                      <dd class="Mock__desc">10名</dd>
+                    </div>
+                  </dl>
+                  <p class="Mock__status">
+                    <span class="Mock__check" aria-hidden="true">✓</span>
+                    <span>スプレッドシートに自動で記録しました</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="Demo__steps">
+              <p class="Demo__steps-title">しくみ</p>
+              <ol class="Demo__steps-list">
+                <li class="Demo__step">問い合わせフォームから情報が届く</li>
+                <li class="Demo__step">AIが問い合わせ内容を読み取る</li>
+                <li class="Demo__step">内容を分類し、必要な情報を抜き出す</li>
+                <li class="Demo__step">スプレッドシートなどに自動で記録</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- DEMO 02 -->
+          <article class="Demo__item js-fadeIn">
+            <div class="Demo__head">
+              <p class="Demo__number">demo 02</p>
+              <h3 class="Demo__title">面倒な集計作業を<br>自動化</h3>
+              <p class="Demo__lead">レジや予約システムから出した売上データ（CSV）を読み込むだけで、日別・月別の売上を自動で集計。見やすい形で出力します。</p>
+            </div>
+            <div class="Demo__screen">
+              <div class="Mock">
+                <div class="Mock__header">
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <p class="Mock__title">売上データ自動集計</p>
+                </div>
+                <div class="Mock__body">
+                  <p class="Mock__file">
+                    <span class="Mock__file-icon">csv</span>
+                    <span>sales_2026.csv を読み込みました</span>
+                  </p>
+                  <p class="Mock__arrow">自動で集計</p>
+                  <div class="Mock__summary">
+                    <div>
+                      <p class="Mock__summary-label">今月の売上合計</p>
+                      <p class="Mock__summary-value">¥1,284,000</p>
+                    </div>
+                    <p class="Mock__summary-rate">+12%</p>
+                  </div>
+                  <div class="Mock__chart" aria-hidden="true">
+                    <span class="Mock__chart-bar"></span>
+                    <span class="Mock__chart-bar"></span>
+                    <span class="Mock__chart-bar"></span>
+                    <span class="Mock__chart-bar"></span>
+                    <span class="Mock__chart-bar"></span>
+                    <span class="Mock__chart-bar"></span>
+                  </div>
+                  <div class="Mock__chart-label" aria-hidden="true">
+                    <span>7月</span>
+                    <span>8月</span>
+                    <span>9月</span>
+                    <span>10月</span>
+                    <span>11月</span>
+                    <span>12月</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="Demo__steps">
+              <p class="Demo__steps-title">しくみ</p>
+              <ol class="Demo__steps-list">
+                <li class="Demo__step">CSVファイルを読み込む</li>
+                <li class="Demo__step">売上データを整理する</li>
+                <li class="Demo__step">日別・月別の売上を集計する</li>
+                <li class="Demo__step">結果を見やすい形式で出力する</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- DEMO 03 -->
+          <article class="Demo__item js-fadeIn">
+            <div class="Demo__head">
+              <p class="Demo__number">demo 03</p>
+              <h3 class="Demo__title">文章を考える時間を<br>短縮</h3>
+              <p class="Demo__lead">商品やサービスのかんたんな情報を入れるだけで、AIがSNS投稿文や紹介文の下書きをつくります。</p>
+            </div>
+            <div class="Demo__screen">
+              <div class="Mock">
+                <div class="Mock__header">
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <span class="Mock__dot"></span>
+                  <p class="Mock__title">SNS投稿文の作成補助</p>
+                </div>
+                <div class="Mock__body">
+                  <p class="Mock__label">入力した内容</p>
+                  <p class="Mock__input">商品：いちごタルト／期間限定・国産いちご使用／1日20個まで</p>
+                  <p class="Mock__arrow">AIが下書きを作成</p>
+                  <div class="Mock__output">
+                    <p>🍓冬季限定「いちごタルト」はじまりました！<br>国産いちごをたっぷり使った、甘酸っぱくて贅沢なひと品です。1日20個限定なので、お早めにどうぞ✨</p>
+                    <p class="Mock__hashtag">#いちごタルト #期間限定 #カフェ</p>
+                  </div>
+                </div>
+              </div>
+              <p class="Demo__note">※AIがつくった文章は、必ず人が確認してから使用します。</p>
+            </div>
+            <div class="Demo__steps">
+              <p class="Demo__steps-title">しくみ</p>
+              <ol class="Demo__steps-list">
+                <li class="Demo__step">商品やサービスの情報を入力</li>
+                <li class="Demo__step">AIが内容を整理</li>
+                <li class="Demo__step">SNS投稿文や紹介文を作成</li>
+                <li class="Demo__step">内容を確認して利用する</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 導入までの流れ -->
+    <section class="Flow" id="flow">
+      <div class="Inner Flow__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">flow</p>
+          <h2 class="Heading__title">導入までの流れ</h2>
+          <p class="Heading__lead">無料相談から導入後のサポートまで、ひとつずつ丁寧に進めます。</p>
+        </div>
+
+        <ol class="Flow__list">
+          <li class="Flow__item js-fadeIn">
+            <p class="Flow__step"><span class="Flow__step-label">step</span><span class="Flow__step-number">1</span></p>
+            <h3 class="Flow__title">無料相談</h3>
+            <p class="Flow__text">今の業務や困っていることをお聞きします。「こんなことも自動化できる？」という段階からOKです。</p>
+          </li>
+          <li class="Flow__item js-fadeIn">
+            <p class="Flow__step"><span class="Flow__step-label">step</span><span class="Flow__step-number">2</span></p>
+            <h3 class="Flow__title">課題の整理・ご提案</h3>
+            <p class="Flow__text">ラクにできそうな部分を整理し、実現できること・費用・スケジュールをご提案します。</p>
+          </li>
+          <li class="Flow__item js-fadeIn">
+            <p class="Flow__step"><span class="Flow__step-label">step</span><span class="Flow__step-number">3</span></p>
+            <h3 class="Flow__title">開発・設定</h3>
+            <p class="Flow__text">業務内容に合わせて、ツールや仕組みをつくります。</p>
+          </li>
+          <li class="Flow__item js-fadeIn">
+            <p class="Flow__step"><span class="Flow__step-label">step</span><span class="Flow__step-number">4</span></p>
+            <h3 class="Flow__title">動作確認・導入</h3>
+            <p class="Flow__text">実際の業務環境で動きを確認し、問題がなければ導入します。</p>
+          </li>
+          <li class="Flow__item js-fadeIn">
+            <p class="Flow__step"><span class="Flow__step-label">step</span><span class="Flow__step-number">5</span></p>
+            <h3 class="Flow__title">使い方の説明・サポート</h3>
+            <p class="Flow__text">操作方法や運用方法をご説明します。導入後の修正や追加開発もご相談ください。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 料金 -->
+    <section class="Price" id="price">
+      <div class="Inner Price__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">price</p>
+          <h2 class="Heading__title">料金</h2>
+          <p class="Heading__lead">まずは相談しやすい、小さな規模からはじめられます。</p>
+        </div>
+
+        <div class="Price__free js-fadeIn">
+          <div class="Price__free-head">
+            <h3 class="Price__free-name">無料相談</h3>
+            <p class="Price__free-amount">0<span class="Price__free-unit">円</span></p>
+          </div>
+          <ul class="Price__free-list">
+            <li class="Price__free-item">現在の業務内容をヒアリング</li>
+            <li class="Price__free-item">AIや自動化で改善できそうな部分を確認</li>
+            <li class="Price__free-item">実現できる方法をかんたんにご提案</li>
+          </ul>
+        </div>
+
+        <ul class="Price__list">
+          <li class="Price__card Price__card-featured js-fadeIn">
+            <p class="Price__badge">はじめての方におすすめ</p>
+            <h3 class="Price__name">AI業務改善<br>スターターパック</h3>
+            <p class="Price__target">AIや自動化をはじめて導入する方向け</p>
+            <p class="Price__amount"><span class="Price__number">99,000</span><span class="Price__unit">円〜（税別）</span></p>
+            <ul class="Price__contents">
+              <li class="Price__contents-item">業務内容のヒアリング</li>
+              <li class="Price__contents-item">改善する業務を1つ選定</li>
+              <li class="Price__contents-item">最適なツール・仕組みの選定</li>
+              <li class="Price__contents-item">かんたんなツールの開発</li>
+              <li class="Price__contents-item">動作確認・操作マニュアル作成</li>
+              <li class="Price__contents-item">導入サポート</li>
+            </ul>
+            <p class="Price__note">※大規模なシステム開発や複雑な外部サービス連携は別途お見積もり</p>
+          </li>
+
+          <li class="Price__card js-fadeIn">
+            <span class="Price__badge-space" aria-hidden="true"></span>
+            <h3 class="Price__name">オーダーメイド<br>開発</h3>
+            <p class="Price__target">業務に合わせた専用ツール・システムを開発</p>
+            <p class="Price__amount"><span class="Price__number">50,000</span><span class="Price__unit">円〜（税別）</span></p>
+            <ul class="Price__contents">
+              <li class="Price__contents-item">顧客管理ツール</li>
+              <li class="Price__contents-item">売上管理ツール</li>
+              <li class="Price__contents-item">データ集計・加工ツール</li>
+              <li class="Price__contents-item">予約管理・通知システム</li>
+              <li class="Price__contents-item">AIを活用した専用システム</li>
+            </ul>
+            <p class="Price__note">※開発規模・機能・連携サービスにより個別にお見積もり</p>
+          </li>
+
+          <li class="Price__card js-fadeIn">
+            <span class="Price__badge-space" aria-hidden="true"></span>
+            <h3 class="Price__name">継続<br>サポート</h3>
+            <p class="Price__target">導入後の運用をしっかりサポート</p>
+            <p class="Price__amount"><span class="Price__number">15,000</span><span class="Price__unit">円〜／月（税別）</span></p>
+            <ul class="Price__contents">
+              <li class="Price__contents-item">軽微な修正</li>
+              <li class="Price__contents-item">不具合の確認</li>
+              <li class="Price__contents-item">運用に関するご相談</li>
+              <li class="Price__contents-item">改善のご提案</li>
+            </ul>
+            <p class="Price__note">※対応範囲や作業時間はご契約内容に応じて設定</p>
+          </li>
+        </ul>
+
+        <p class="Price__caution">料金は業務内容や開発規模によって変わります。まずはお気軽にご相談ください。</p>
+      </div>
+    </section>
+
+    <!-- 07 よくある質問 -->
+    <section class="Faq" id="faq">
+      <div class="Inner Faq__inner">
+        <div class="Heading js-fadeIn">
+          <p class="Heading__en">faq</p>
+          <h2 class="Heading__title">よくある質問</h2>
+        </div>
+
+        <ul class="Faq__list">
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-1">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>AIに詳しくなくても相談できますか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-1">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">もちろん大丈夫です。むずかしい専門用語は使わずに、「この作業が面倒」というお話から一緒に整理していきます。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-2">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>小さなお店でも依頼できますか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-2">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">はい、個人店や少人数の事業者さまに向けたサービスです。お店の規模に合わせて、無理のない仕組みをご提案します。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-3">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>どんな作業を自動化できますか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-3">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">問い合わせの整理、売上の集計、データの転記、文章の下書きなど、毎日くり返している作業が得意です。「これってできる？」という段階でもお気軽にご相談ください。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-4">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>パソコンが苦手でも使えますか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-4">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">今お使いのメールやスプレッドシートなどをベースに、なるべく操作を増やさない形でつくります。使い方のご説明やマニュアルもご用意します。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-5">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>導入後のサポートはありますか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-5">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">はい。使い方のご相談や軽微な修正は、継続サポート（月額15,000円〜）でお受けしています。追加開発のご相談もお気軽にどうぞ。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="Faq__item js-faq js-fadeIn">
+            <h3>
+              <button type="button" class="Faq__question js-faq-button" aria-expanded="false" aria-controls="faq-answer-6">
+                <span class="Faq__mark" aria-hidden="true">q</span>
+                <span>相談したら必ず契約しないといけませんか？</span>
+                <span class="Faq__toggle" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="Faq__answer" id="faq-answer-6">
+              <div class="Faq__answer-inner">
+                <div class="Faq__answer-body">
+                  <span class="Faq__mark Faq__mark-answer" aria-hidden="true">a</span>
+                  <p class="Faq__answer-text">いいえ、ご相談だけでも大歓迎です。お話を伺ったうえで、無理な営業はいたしませんのでご安心ください。</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 お問い合わせ -->
+    <section class="Contact js-contact" id="contact">
+      <div class="Inner Contact__inner">
+        <div class="Contact__box js-fadeIn">
+          <div class="Heading">
+            <p class="Heading__en">contact</p>
+            <h2 class="Heading__title">まずは気軽に<br class="Sp-only">相談してみませんか？</h2>
+          </div>
+          <p class="Contact__lead">「この作業、なんとかならないかな？」くらいの<br class="Pc-only">ふわっとしたご相談でも大丈夫です。ご相談・お見積もりは無料です。</p>
+          <div class="Contact__buttons">
+            <a href="mailto:yamaguchi.daichi.business@gmail.com?subject=%E3%80%90CAMEL%20AI%20Support%E3%80%91%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC" class="Button Contact__button">
+              <span>メールで相談する</span>
+              <span class="Button__arrow" aria-hidden="true"></span>
+            </a>
+            <!-- TODO: InstagramのURLを差し替え（不要なら削除） -->
+            <a href="https://www.instagram.com/camel_ai_support?avpt=MXAzNGdqNHllNHpuNQ%3D%3D&utm_source=qr" class="Button Button-sub Contact__button" target="_blank" rel="noopener noreferrer">
+              <span>Instagram DMで相談する</span>
+              <span class="Button__arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+          <p class="Contact__mail">yamaguchi.daichi.business@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="Footer">
+    <div class="Inner Footer__inner">
+      <p class="Footer__logo">camel <span class="Footer__logo-accent">ai</span> <span class="Footer__logo-sub">support</span></p>
+      <p class="Footer__text">AI導入・業務効率化支援</p>
+      <p class="Footer__copy"><small>&copy; 2026 camel ai <span class="Footer__copy-sub">support</span></small></p>
+    </div>
+  </footer>
+
+  <!-- SP追従ボタン -->
+  <div class="Floating js-floating">
+    <a href="#contact" class="Button Floating__button">
+      <span>まずは無料で相談する</span>
+      <span class="Button__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+
+</body>
+</html>

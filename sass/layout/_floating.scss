@@ -1,0 +1,29 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+// SP用 追従CTA
+.Floating {
+  display: none;
+
+  @include m.mq(sp) {
+    display: block;
+    position: fixed;
+    inset-inline: vw-sp(16);
+    bottom: vw-sp(16);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(vw-sp(16));
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  &.is-show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}

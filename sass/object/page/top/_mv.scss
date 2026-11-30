@@ -1,0 +1,112 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Mv {
+  padding-block: rclamp(80) rclamp(120);
+  background: linear-gradient(180deg, v.$color-sand 0%, v.$color-base 100%);
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(40) vw-sp(64);
+  }
+
+  .Mv__inner {
+    display: grid;
+    grid-template-columns: 1fr rclamp(460);
+    grid-template-areas: "content visual";
+    align-items: center;
+    gap: rclamp(64);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "content"
+        "visual";
+      gap: vw-sp(40);
+    }
+  }
+
+  .Mv__content {
+    grid-area: content;
+  }
+
+  .Mv__label {
+    display: inline-block;
+    padding-block: rclamp(6, 4);
+    padding-inline: rclamp(16, 12);
+    border-radius: 999px;
+    background-color: v.$color-white;
+    border: 1px solid v.$color-sand-dark;
+    color: v.$color-main-dark;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(4);
+      padding-inline: vw-sp(12);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mv__title {
+    margin-block-start: rclamp(24);
+    font-family: v.$font-round;
+    font-size: rclamp(60, 36);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      font-size: vw-sp(34);
+    }
+  }
+
+  .Mv__title-line {
+    display: block;
+  }
+
+  .Mv__title-accent {
+    color: v.$color-main;
+    background: linear-gradient(transparent 70%, v.$color-main-light 70%);
+  }
+
+  .Mv__lead {
+    margin-block-start: rclamp(24);
+    color: v.$color-text-sub;
+    font-size: rclamp(18, 15);
+    font-weight: 500;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      font-size: vw-sp(15);
+    }
+  }
+
+  .Mv__action {
+    display: grid;
+    justify-items: start;
+    margin-block-start: rclamp(40);
+
+    @include m.mq(sp) {
+      justify-items: stretch;
+      margin-block-start: vw-sp(28);
+    }
+  }
+
+  .Mv__note {
+    margin-block-start: rclamp(14);
+    color: v.$color-text-sub;
+    font-size: rclamp(13, 12);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(14);
+      font-size: vw-sp(12);
+      text-align: center;
+    }
+  }
+
+  .Mv__visual {
+    grid-area: visual;
+  }
+}

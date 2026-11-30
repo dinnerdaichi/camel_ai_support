@@ -1,0 +1,310 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Price {
+  padding-block: rclamp(120);
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(72);
+  }
+
+  // 無料相談
+  .Price__free {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "head list";
+    align-items: center;
+    gap: rclamp(48);
+    margin-block-start: rclamp(56);
+    padding-block: rclamp(32, 24);
+    padding-inline: rclamp(48, 28);
+    border: 2px solid v.$color-accent;
+    border-radius: rclamp(20, 16);
+    background-color: v.$color-accent-light;
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "head"
+        "list";
+      gap: vw-sp(16);
+      margin-block-start: vw-sp(32);
+      padding-block: vw-sp(24);
+      padding-inline: vw-sp(20);
+      border-radius: vw-sp(16);
+    }
+  }
+
+  .Price__free-head {
+    grid-area: head;
+
+    @include m.mq(sp) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+
+  .Price__free-name {
+    color: v.$color-accent;
+    font-family: v.$font-round;
+    font-size: rclamp(22, 18);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(20);
+    }
+  }
+
+  .Price__free-amount {
+    font-family: v.$font-en;
+    font-size: rclamp(48, 36);
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(36);
+    }
+  }
+
+  .Price__free-unit {
+    margin-inline-start: rclamp(4);
+    font-family: v.$font-ja;
+    font-size: rclamp(18, 15);
+
+    @include m.mq(sp) {
+      margin-inline-start: vw-sp(4);
+      font-size: vw-sp(16);
+    }
+  }
+
+  .Price__free-list {
+    grid-area: list;
+    padding-inline-start: rclamp(48);
+    border-inline-start: 1px solid rgba(v.$color-accent, 0.3);
+
+    @include m.mq(sp) {
+      padding-inline-start: 0;
+      padding-block-start: vw-sp(16);
+      border-inline-start: none;
+      border-block-start: 1px solid rgba(v.$color-accent, 0.3);
+    }
+  }
+
+  .Price__free-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: rclamp(8);
+    font-weight: 500;
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      font-size: vw-sp(14);
+    }
+
+    & + & {
+      margin-block-start: rclamp(8);
+
+      @include m.mq(sp) {
+        margin-block-start: vw-sp(8);
+      }
+    }
+  }
+
+  .Price__free-item::before {
+    content: "✓";
+    color: v.$color-accent;
+    font-weight: 700;
+  }
+
+  // プラン
+  .Price__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: rclamp(24);
+    margin-block-start: rclamp(32);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      gap: vw-sp(16);
+      margin-block-start: vw-sp(16);
+    }
+  }
+
+  .Price__card {
+    display: grid;
+    grid-template-rows: auto auto auto auto 1fr;
+    align-content: start;
+    padding-block: rclamp(36, 28);
+    padding-inline: rclamp(28, 22);
+    border: 2px solid v.$color-line;
+    border-radius: rclamp(20, 16);
+    background-color: v.$color-white;
+
+    @include m.mq(sp) {
+      grid-template-rows: auto;
+      padding-block: vw-sp(28);
+      padding-inline: vw-sp(22);
+      border-radius: vw-sp(16);
+    }
+  }
+
+  .Price__card-featured {
+    border-color: v.$color-main;
+    box-shadow: 0 rclamp(16) rclamp(32) rgba(v.$color-main-dark, 0.12);
+  }
+
+  .Price__badge {
+    justify-self: start;
+    padding-block: rclamp(4, 3);
+    padding-inline: rclamp(14, 10);
+    border-radius: 999px;
+    background-color: v.$color-main;
+    color: v.$color-white;
+    font-size: rclamp(12, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(3);
+      padding-inline: vw-sp(12);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Price__name {
+    margin-block-start: rclamp(12);
+    font-family: v.$font-round;
+    font-size: rclamp(22, 18);
+    font-weight: 700;
+    line-height: 1.5;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(10);
+      font-size: vw-sp(20);
+    }
+  }
+
+  .Price__badge-space {
+    // バッジ無しカードの高さ揃え用
+    height: rclamp(26, 22);
+
+    @include m.mq(sp) {
+      display: none;
+    }
+  }
+
+  .Price__badge-space + .Price__name {
+    @include m.mq(sp) {
+      margin-block-start: 0;
+    }
+  }
+
+  .Price__target {
+    margin-block-start: rclamp(8);
+    color: v.$color-text-sub;
+    font-size: rclamp(14, 12);
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(6);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Price__amount {
+    margin-block-start: rclamp(20);
+    padding-block-end: rclamp(20);
+    border-block-end: 1px dashed v.$color-line;
+    line-height: 1.2;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      padding-block-end: vw-sp(16);
+    }
+  }
+
+  .Price__number {
+    color: v.$color-main-dark;
+    font-family: v.$font-en;
+    font-size: rclamp(40, 30);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(34);
+    }
+  }
+
+  .Price__unit {
+    margin-inline-start: rclamp(4);
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      margin-inline-start: vw-sp(4);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Price__contents {
+    margin-block-start: rclamp(20);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+    }
+  }
+
+  .Price__contents-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: rclamp(8);
+    font-size: rclamp(15, 13);
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      font-size: vw-sp(14);
+    }
+
+    & + & {
+      margin-block-start: rclamp(8);
+
+      @include m.mq(sp) {
+        margin-block-start: vw-sp(8);
+      }
+    }
+  }
+
+  .Price__contents-item::before {
+    content: "✓";
+    color: v.$color-main;
+    font-weight: 700;
+  }
+
+  .Price__note {
+    align-self: end;
+    margin-block-start: rclamp(20);
+    color: v.$color-text-sub;
+    font-size: rclamp(12, 11);
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Price__caution {
+    margin-block-start: rclamp(32);
+    color: v.$color-text-sub;
+    font-size: rclamp(14, 12);
+    text-align: center;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(24);
+      font-size: vw-sp(13);
+      text-align: start;
+    }
+  }
+}

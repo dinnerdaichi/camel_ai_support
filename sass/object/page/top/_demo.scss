@@ -1,0 +1,184 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Demo {
+  padding-block: rclamp(120);
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(72);
+  }
+
+  .Demo__list {
+    margin-block-start: rclamp(64);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(36);
+    }
+  }
+
+  .Demo__item {
+    display: grid;
+    grid-template-columns: 1fr rclamp(500);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head screen"
+      "steps screen";
+    column-gap: rclamp(64);
+    align-items: start;
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "head"
+        "screen"
+        "steps";
+    }
+
+    & + & {
+      margin-block-start: rclamp(96);
+      padding-block-start: rclamp(96);
+      border-block-start: 1px solid v.$color-line;
+
+      @include m.mq(sp) {
+        margin-block-start: vw-sp(56);
+        padding-block-start: vw-sp(56);
+      }
+    }
+  }
+
+  .Demo__head {
+    grid-area: head;
+  }
+
+  .Demo__number {
+    color: v.$color-accent;
+    font-family: v.$font-en;
+    font-size: rclamp(15, 13);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Demo__title {
+    margin-block-start: rclamp(8);
+    font-family: v.$font-round;
+    font-size: rclamp(30, 22);
+    font-weight: 700;
+    line-height: 1.5;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(6);
+      font-size: vw-sp(23);
+    }
+  }
+
+  .Demo__lead {
+    margin-block-start: rclamp(16);
+    color: v.$color-text-sub;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(12);
+    }
+  }
+
+  .Demo__steps {
+    grid-area: steps;
+    margin-block-start: rclamp(32);
+    padding: rclamp(28, 20);
+    border-radius: rclamp(16, 12);
+    background-color: v.$color-sand;
+    counter-reset: step;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(24);
+      padding: vw-sp(20);
+      border-radius: vw-sp(12);
+    }
+  }
+
+  .Demo__steps-title {
+    color: v.$color-main-dark;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Demo__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: rclamp(12);
+    font-size: rclamp(15, 13);
+    font-weight: 500;
+    line-height: 1.6;
+    counter-increment: step;
+
+    @include m.mq(sp) {
+      gap: vw-sp(10);
+      font-size: vw-sp(14);
+    }
+
+    & + & {
+      margin-block-start: rclamp(10);
+
+      @include m.mq(sp) {
+        margin-block-start: vw-sp(10);
+      }
+    }
+  }
+
+  .Demo__steps-list {
+    margin-block-start: rclamp(14);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(12);
+    }
+  }
+
+  .Demo__step::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: rclamp(24, 22);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-main;
+    color: v.$color-white;
+    font-family: v.$font-en;
+    font-size: rclamp(12, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      width: vw-sp(22);
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Demo__screen {
+    grid-area: screen;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(24);
+    }
+  }
+
+  .Demo__note {
+    margin-block-start: rclamp(12);
+    color: v.$color-text-sub;
+    font-size: rclamp(13, 12);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(10);
+      font-size: vw-sp(12);
+    }
+  }
+}

@@ -1,0 +1,45 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+.Heading {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  .Heading__en {
+    color: v.$color-main;
+    font-family: v.$font-en;
+    font-size: rclamp(16, 13);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Heading__title {
+    margin-block-start: rclamp(8);
+    font-family: v.$font-round;
+    font-size: rclamp(40, 26);
+    font-weight: 700;
+    line-height: 1.5;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(6);
+      font-size: vw-sp(26);
+    }
+  }
+
+  .Heading__lead {
+    margin-block-start: rclamp(20);
+    color: v.$color-text-sub;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      text-align: start;
+    }
+  }
+}

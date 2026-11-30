@@ -1,0 +1,69 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+.Footer {
+  padding-block: rclamp(48) rclamp(32);
+  background-color: v.$color-text;
+  color: v.$color-white;
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(40) vw-sp(96);
+  }
+
+  .Footer__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .Footer__logo {
+    font-family: v.$font-en;
+    font-size: rclamp(28, 22);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(24);
+    }
+  }
+
+  .Footer__logo-accent {
+    color: v.$color-main;
+  }
+
+  .Footer__logo-sub {
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  .Footer__text {
+    margin-block-start: rclamp(12);
+    color: rgba(v.$color-white, 0.7);
+    font-size: rclamp(14, 12);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(10);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Footer__copy-sub {
+    text-transform: capitalize;
+  }
+
+  .Footer__copy {
+    margin-block-start: rclamp(32);
+    color: rgba(v.$color-white, 0.5);
+    font-family: v.$font-en;
+    font-size: rclamp(12, 11);
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(24);
+      font-size: vw-sp(11);
+    }
+  }
+}

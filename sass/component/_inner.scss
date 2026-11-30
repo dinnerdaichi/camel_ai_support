@@ -1,0 +1,15 @@
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+// コンテンツ幅 1100px + padding-inline 20px × 2
+.Inner {
+  width: 100%;
+  max-width: rclamp(1140);
+  margin-inline: auto;
+  padding-inline: rclamp(20);
+
+  @include m.mq(sp) {
+    max-width: none;
+    padding-inline: vw-sp(20);
+  }
+}

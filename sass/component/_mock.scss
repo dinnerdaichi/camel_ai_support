@@ -1,0 +1,447 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+// 画面イメージ（アプリ風のカード）
+.Mock {
+  overflow: hidden;
+  border: 1px solid v.$color-line;
+  border-radius: rclamp(20, 14);
+  background-color: v.$color-white;
+  box-shadow: 0 rclamp(20) rclamp(40) rgba(v.$color-main-dark, 0.12);
+
+  @include m.mq(sp) {
+    border-radius: vw-sp(16);
+    box-shadow: 0 vw-sp(12) vw-sp(28) rgba(v.$color-main-dark, 0.12);
+  }
+
+  .Mock__header {
+    display: grid;
+    grid-template-columns: repeat(3, auto) 1fr;
+    align-items: center;
+    gap: rclamp(6, 5);
+    padding-block: rclamp(12, 10);
+    padding-inline: rclamp(18, 14);
+    background-color: v.$color-sand;
+    border-block-end: 1px solid v.$color-line;
+
+    @include m.mq(sp) {
+      gap: vw-sp(5);
+      padding-block: vw-sp(10);
+      padding-inline: vw-sp(14);
+    }
+  }
+
+  .Mock__dot {
+    width: rclamp(10, 8);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-sand-dark;
+
+    @include m.mq(sp) {
+      width: vw-sp(8);
+    }
+  }
+
+  .Mock__title {
+    justify-self: end;
+    color: v.$color-text-sub;
+    font-size: rclamp(13, 11);
+    font-weight: 500;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Mock__body {
+    padding: rclamp(24, 18);
+
+    @include m.mq(sp) {
+      padding: vw-sp(16);
+    }
+  }
+
+  // 一覧
+  .Mock__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "text tag";
+    align-items: center;
+    gap: rclamp(12);
+    padding-block: rclamp(14, 10);
+    border-block-end: 1px dashed v.$color-line;
+
+    @include m.mq(sp) {
+      gap: vw-sp(10);
+      padding-block: vw-sp(12);
+    }
+  }
+
+  .Mock__text {
+    grid-area: text;
+    font-size: rclamp(14, 12);
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Mock__tag {
+    grid-area: tag;
+    padding-block: rclamp(4, 3);
+    padding-inline: rclamp(12, 8);
+    border-radius: 999px;
+    font-size: rclamp(12, 11);
+    font-weight: 700;
+    white-space: nowrap;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(3);
+      padding-inline: vw-sp(10);
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Mock__tag-blue {
+    background-color: #e4eefb;
+    color: #2f5f9e;
+  }
+
+  .Mock__tag-orange {
+    background-color: v.$color-main-light;
+    color: v.$color-main-dark;
+  }
+
+  .Mock__tag-green {
+    background-color: v.$color-accent-light;
+    color: v.$color-accent;
+  }
+
+  .Mock__status {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: rclamp(8);
+    margin-block-start: rclamp(18, 14);
+    padding-block: rclamp(10, 8);
+    padding-inline: rclamp(14, 12);
+    border-radius: rclamp(10, 8);
+    background-color: v.$color-accent-light;
+    color: v.$color-accent;
+    font-size: rclamp(13, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      margin-block-start: vw-sp(14);
+      padding-block: vw-sp(8);
+      padding-inline: vw-sp(12);
+      border-radius: vw-sp(8);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mock__check {
+    display: grid;
+    place-items: center;
+    width: rclamp(20, 18);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-accent;
+    color: v.$color-white;
+    font-size: rclamp(11, 10);
+
+    @include m.mq(sp) {
+      width: vw-sp(18);
+      font-size: vw-sp(10);
+    }
+  }
+
+  // 入力欄
+  .Mock__label {
+    color: v.$color-text-sub;
+    font-size: rclamp(12, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Mock__input {
+    margin-block-start: rclamp(6);
+    padding: rclamp(14, 12);
+    border: 1px solid v.$color-line;
+    border-radius: rclamp(10, 8);
+    background-color: v.$color-base;
+    font-size: rclamp(14, 12);
+    line-height: 1.7;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(6);
+      padding: vw-sp(12);
+      border-radius: vw-sp(8);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Mock__arrow {
+    display: grid;
+    justify-items: center;
+    gap: rclamp(4);
+    margin-block: rclamp(14, 12);
+    color: v.$color-accent;
+    font-size: rclamp(13, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      gap: vw-sp(4);
+      margin-block: vw-sp(12);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mock__arrow::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-inline: rclamp(8, 7) solid transparent;
+    border-block-start: rclamp(10, 8) solid v.$color-accent;
+
+    @include m.mq(sp) {
+      border-inline-width: vw-sp(7);
+      border-block-start-width: vw-sp(8);
+    }
+  }
+
+  // 抽出結果
+  .Mock__result {
+    border: 1px solid v.$color-line;
+    border-radius: rclamp(10, 8);
+
+    @include m.mq(sp) {
+      border-radius: vw-sp(8);
+    }
+  }
+
+  .Mock__row {
+    display: grid;
+    grid-template-columns: rclamp(88, 72) 1fr;
+    font-size: rclamp(14, 12);
+
+    @include m.mq(sp) {
+      grid-template-columns: vw-sp(76) 1fr;
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Mock__row + .Mock__row {
+    border-block-start: 1px solid v.$color-line;
+  }
+
+  .Mock__term {
+    padding-block: rclamp(8, 6);
+    padding-inline: rclamp(12, 10);
+    background-color: v.$color-sand;
+    color: v.$color-text-sub;
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(7);
+      padding-inline: vw-sp(10);
+    }
+  }
+
+  .Mock__desc {
+    padding-block: rclamp(8, 6);
+    padding-inline: rclamp(12, 10);
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(7);
+      padding-inline: vw-sp(10);
+    }
+  }
+
+  // グラフ
+  .Mock__file {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: rclamp(10);
+    padding: rclamp(12, 10);
+    border: 1px dashed v.$color-sand-dark;
+    border-radius: rclamp(10, 8);
+    font-size: rclamp(13, 12);
+
+    @include m.mq(sp) {
+      gap: vw-sp(10);
+      padding: vw-sp(10);
+      border-radius: vw-sp(8);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mock__file-icon {
+    padding-block: rclamp(4, 3);
+    padding-inline: rclamp(8, 6);
+    border-radius: rclamp(4);
+    background-color: v.$color-accent;
+    color: v.$color-white;
+    font-family: v.$font-en;
+    font-size: rclamp(11, 10);
+    font-weight: 700;
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(3);
+      padding-inline: vw-sp(6);
+      border-radius: vw-sp(4);
+      font-size: vw-sp(10);
+    }
+  }
+
+  .Mock__summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: rclamp(8);
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+    }
+  }
+
+  .Mock__summary-label {
+    color: v.$color-text-sub;
+    font-size: rclamp(12, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Mock__summary-value {
+    font-family: v.$font-en;
+    font-size: rclamp(28, 22);
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(24);
+    }
+  }
+
+  .Mock__summary-rate {
+    padding-block: rclamp(2);
+    padding-inline: rclamp(10, 8);
+    border-radius: 999px;
+    background-color: v.$color-accent-light;
+    color: v.$color-accent;
+    font-family: v.$font-en;
+    font-size: rclamp(13, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(2);
+      padding-inline: vw-sp(8);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mock__chart {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: end;
+    gap: rclamp(10);
+    height: rclamp(150, 120);
+    margin-block-start: rclamp(18, 14);
+    padding-block-end: rclamp(4);
+    border-block-end: 1px solid v.$color-line;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      height: vw-sp(130);
+      margin-block-start: vw-sp(14);
+      padding-block-end: vw-sp(4);
+    }
+  }
+
+  .Mock__chart-bar {
+    border-radius: rclamp(6, 4) rclamp(6, 4) 0 0;
+    background-color: v.$color-sand-dark;
+
+    @include m.mq(sp) {
+      border-radius: vw-sp(4) vw-sp(4) 0 0;
+    }
+  }
+
+  .Mock__chart-bar:nth-child(1) {
+    height: 45%;
+  }
+
+  .Mock__chart-bar:nth-child(2) {
+    height: 60%;
+  }
+
+  .Mock__chart-bar:nth-child(3) {
+    height: 52%;
+  }
+
+  .Mock__chart-bar:nth-child(4) {
+    height: 72%;
+  }
+
+  .Mock__chart-bar:nth-child(5) {
+    height: 80%;
+  }
+
+  .Mock__chart-bar:nth-child(6) {
+    height: 96%;
+    background-color: v.$color-main;
+  }
+
+  .Mock__chart-label {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: rclamp(10);
+    margin-block-start: rclamp(6);
+    color: v.$color-text-sub;
+    font-family: v.$font-en;
+    font-size: rclamp(11, 10);
+    text-align: center;
+
+    @include m.mq(sp) {
+      gap: vw-sp(8);
+      margin-block-start: vw-sp(6);
+      font-size: vw-sp(10);
+    }
+  }
+
+  // 生成文章
+  .Mock__output {
+    padding: rclamp(16, 12);
+    border-radius: rclamp(10, 8);
+    background-color: v.$color-main-light;
+    font-size: rclamp(14, 12);
+    line-height: 1.8;
+
+    @include m.mq(sp) {
+      padding: vw-sp(14);
+      border-radius: vw-sp(8);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Mock__hashtag {
+    margin-block-start: rclamp(8);
+    color: v.$color-accent;
+    font-weight: 500;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(8);
+    }
+  }
+}

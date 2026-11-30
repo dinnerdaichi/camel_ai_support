@@ -1,0 +1,64 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Contact {
+  padding-block: rclamp(120);
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(72);
+  }
+
+  .Contact__box {
+    display: grid;
+    justify-items: center;
+    padding-block: rclamp(72, 48);
+    padding-inline: rclamp(48, 28);
+    border-radius: rclamp(32, 20);
+    background: linear-gradient(135deg, v.$color-main-light 0%, v.$color-sand 100%);
+    text-align: center;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(48);
+      padding-inline: vw-sp(20);
+      border-radius: vw-sp(20);
+    }
+  }
+
+  .Contact__lead {
+    margin-block-start: rclamp(20);
+    color: v.$color-text-sub;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(16);
+      text-align: start;
+    }
+  }
+
+  .Contact__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: rclamp(20);
+    margin-block-start: rclamp(40);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      justify-self: stretch;
+      gap: vw-sp(16);
+      margin-block-start: vw-sp(28);
+    }
+  }
+
+  .Contact__mail {
+    margin-block-start: rclamp(24);
+    color: v.$color-text-sub;
+    font-family: v.$font-en;
+    font-size: rclamp(15, 13);
+    overflow-wrap: anywhere;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(20);
+      font-size: vw-sp(14);
+    }
+  }
+}

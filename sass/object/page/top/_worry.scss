@@ -1,0 +1,127 @@
+@use "../../../foundation/variables" as v;
+@use "../../../foundation/function" as *;
+@use "../../../foundation/mixin" as m;
+
+.Worry {
+  padding-block: rclamp(120);
+
+  @include m.mq(sp) {
+    padding-block: vw-sp(72);
+  }
+
+  .Worry__list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: rclamp(20);
+    margin-block-start: rclamp(56);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr;
+      gap: vw-sp(12);
+      margin-block-start: vw-sp(32);
+    }
+  }
+
+  .Worry__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon text";
+    grid-column: span 2;
+    align-items: center;
+    gap: rclamp(14);
+    padding-block: rclamp(24, 18);
+    padding-inline: rclamp(24, 18);
+    border-radius: rclamp(16, 12);
+    background-color: v.$color-sand;
+
+    @include m.mq(sp) {
+      grid-column: auto;
+      gap: vw-sp(12);
+      padding-block: vw-sp(16);
+      padding-inline: vw-sp(16);
+      border-radius: vw-sp(12);
+    }
+  }
+
+  .Worry__item:nth-child(4) {
+    grid-column: 2 / 4;
+
+    @include m.mq(sp) {
+      grid-column: auto;
+    }
+  }
+
+  .Worry__item:nth-child(5) {
+    grid-column: 4 / 6;
+
+    @include m.mq(sp) {
+      grid-column: auto;
+    }
+  }
+
+  .Worry__icon {
+    display: grid;
+    grid-area: icon;
+    place-items: center;
+    width: rclamp(32, 28);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-white;
+    color: v.$color-main;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      width: vw-sp(28);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Worry__text {
+    grid-area: text;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .Worry__answer {
+    display: grid;
+    justify-items: center;
+    margin-block-start: rclamp(64);
+    text-align: center;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(44);
+    }
+  }
+
+  .Worry__answer::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-inline: rclamp(28, 20) solid transparent;
+    border-block-start: rclamp(20, 14) solid v.$color-sand-dark;
+
+    @include m.mq(sp) {
+      border-inline-width: vw-sp(20);
+      border-block-start-width: vw-sp(14);
+    }
+  }
+
+  .Worry__answer-text {
+    margin-block-start: rclamp(28);
+    font-family: v.$font-round;
+    font-size: rclamp(30, 22);
+    font-weight: 700;
+    line-height: 1.6;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(20);
+      font-size: vw-sp(21);
+    }
+  }
+
+  .Worry__answer-accent {
+    color: v.$color-main;
+    font-family: v.$font-en;
+  }
+}

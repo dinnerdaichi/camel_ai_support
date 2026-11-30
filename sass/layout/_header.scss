@@ -1,0 +1,181 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+.Header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  // backdrop-filterはSPメニュー（position: fixed）の基準がヘッダーになり見切れるため使わない
+  background-color: rgba(v.$color-base, 0.97);
+  border-block-end: 1px solid v.$color-line;
+
+  .Header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav button";
+    align-items: center;
+    gap: rclamp(32);
+    max-width: rclamp(1280);
+    height: rclamp(v.$header-height-pc, 64);
+    margin-inline: auto;
+    padding-inline: rclamp(20);
+
+    @include m.mq(sp) {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "logo menu";
+      gap: vw-sp(16);
+      height: vw-sp(v.$header-height-sp);
+      padding-inline: vw-sp(16);
+    }
+  }
+
+  .Header__logo {
+    display: grid;
+    grid-area: logo;
+    justify-items: start;
+  }
+
+  .Header__logo-link {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: rclamp(8);
+    font-family: v.$font-en;
+    font-size: rclamp(24, 20);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+
+    @include m.mq(sp) {
+      gap: vw-sp(6);
+      font-size: vw-sp(20);
+    }
+  }
+
+  .Header__logo-icon {
+    display: block;
+    width: rclamp(40, 32);
+
+    @include m.mq(sp) {
+      width: vw-sp(32);
+    }
+  }
+
+  .Header__logo-accent {
+    color: v.$color-main;
+  }
+
+  .Header__logo-sub {
+    color: v.$color-text-sub;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  .Header__nav {
+    grid-area: nav;
+    justify-self: end;
+
+    @include m.mq(sp) {
+      position: fixed;
+      inset: vw-sp(v.$header-height-sp) 0 0;
+      justify-self: stretch;
+      overflow-y: auto;
+      padding-block: vw-sp(32) vw-sp(48);
+      padding-inline: vw-sp(24);
+      background-color: v.$color-base;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    }
+  }
+
+  &.is-open .Header__nav {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .Header__nav-list {
+    display: grid;
+    grid-auto-flow: column;
+    gap: rclamp(28);
+
+    @include m.mq(sp) {
+      grid-auto-flow: row;
+      gap: 0;
+    }
+  }
+
+  .Header__nav-link {
+    display: block;
+    font-size: rclamp(15, 13);
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(16);
+      border-block-end: 1px solid v.$color-line;
+      font-size: vw-sp(16);
+    }
+  }
+
+  .Header__nav-link:hover {
+    color: v.$color-main;
+  }
+
+  .Header__nav-button {
+    display: none;
+
+    @include m.mq(sp) {
+      display: block;
+      margin-block-start: vw-sp(32);
+    }
+  }
+
+  .Header__button {
+    grid-area: button;
+
+    @include m.mq(sp) {
+      display: none;
+    }
+  }
+
+  .Header__menu {
+    display: none;
+
+    @include m.mq(sp) {
+      display: grid;
+      grid-area: menu;
+      align-content: center;
+      gap: vw-sp(6);
+      width: vw-sp(44);
+      height: vw-sp(44);
+      padding-inline: vw-sp(10);
+    }
+  }
+
+  .Header__menu-line {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background-color: v.$color-text;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &.is-open .Header__menu-line:nth-child(1) {
+    transform: translateY(vw-sp(8)) rotate(45deg);
+  }
+
+  &.is-open .Header__menu-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open .Header__menu-line:nth-child(3) {
+    transform: translateY(vw-sp(-8)) rotate(-45deg);
+  }
+}

@@ -1,0 +1,56 @@
+@use "variables" as v;
+@use "function" as *;
+@use "mixin" as m;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: rclamp(v.$header-height-pc, 64);
+
+  @include m.mq(sp) {
+    scroll-padding-top: vw-sp(v.$header-height-sp);
+  }
+}
+
+body {
+  background-color: v.$color-base;
+  color: v.$color-text;
+  font-family: v.$font-ja;
+  font-size: rclamp(16, 14);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+
+  @include m.mq(sp) {
+    font-size: vw-sp(15);
+  }
+}
+
+body.is-fixed {
+  overflow: hidden;
+}
+
+.Pc-only {
+  @include m.mq(sp) {
+    display: none;
+  }
+}
+
+.Sp-only {
+  display: none;
+
+  @include m.mq(sp) {
+    display: inline;
+  }
+}
+
+.js-fadeIn {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.js-fadeIn.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}

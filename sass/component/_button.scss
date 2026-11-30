@@ -1,0 +1,80 @@
+@use "../foundation/variables" as v;
+@use "../foundation/function" as *;
+@use "../foundation/mixin" as m;
+
+.Button {
+  display: inline-grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: rclamp(12);
+  min-width: rclamp(320, 260);
+  padding-block: rclamp(20, 14);
+  padding-inline: rclamp(36, 24) rclamp(28, 20);
+  border-radius: 999px;
+  background-color: v.$color-main;
+  box-shadow: 0 rclamp(6, 4) 0 v.$color-main-dark;
+  color: v.$color-white;
+  font-size: rclamp(18, 15);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(rclamp(3, 2));
+    box-shadow: 0 rclamp(3, 2) 0 v.$color-main-dark;
+  }
+
+  @include m.mq(sp) {
+    width: 100%;
+    min-width: 0;
+    gap: vw-sp(10);
+    padding-block: vw-sp(18);
+    padding-inline: vw-sp(28) vw-sp(22);
+    box-shadow: 0 vw-sp(4) 0 v.$color-main-dark;
+    font-size: vw-sp(16);
+  }
+
+  .Button__arrow {
+    width: rclamp(10, 8);
+    aspect-ratio: 1;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+
+    @include m.mq(sp) {
+      width: vw-sp(8);
+    }
+  }
+}
+
+// サブボタン（白背景）
+.Button-sub {
+  background-color: v.$color-white;
+  box-shadow: 0 rclamp(6, 4) 0 v.$color-line;
+  color: v.$color-text;
+  border: 2px solid v.$color-line;
+
+  &:hover {
+    box-shadow: 0 rclamp(3, 2) 0 v.$color-line;
+  }
+
+  @include m.mq(sp) {
+    box-shadow: 0 vw-sp(4) 0 v.$color-line;
+  }
+}
+
+// 小さいボタン（ヘッダー用）
+.Button-small {
+  min-width: 0;
+  padding-block: rclamp(12, 10);
+  padding-inline: rclamp(24, 18) rclamp(20, 16);
+  box-shadow: 0 rclamp(4, 3) 0 v.$color-main-dark;
+  font-size: rclamp(15, 13);
+
+  &:hover {
+    box-shadow: 0 rclamp(1) 0 v.$color-main-dark;
+  }
+}
