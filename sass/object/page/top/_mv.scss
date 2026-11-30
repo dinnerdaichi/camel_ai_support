@@ -106,7 +106,269 @@
     }
   }
 
+  // 画面イメージ（今日のお店の作業リスト）
   .Mv__visual {
+    display: grid;
     grid-area: visual;
+    grid-template-areas:
+      "bubble"
+      "board"
+      "target";
+  }
+
+  .Mv__bubble {
+    display: grid;
+    grid-area: bubble;
+    justify-self: end;
+    justify-items: center;
+    margin-inline-end: rclamp(32);
+
+    @include m.mq(sp) {
+      margin-inline-end: vw-sp(20);
+    }
+  }
+
+  .Mv__bubble::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-inline: rclamp(8, 7) solid transparent;
+    border-block-start: rclamp(10, 8) solid v.$color-accent;
+
+    @include m.mq(sp) {
+      border-inline-width: vw-sp(7);
+      border-block-start-width: vw-sp(8);
+    }
+  }
+
+  .Mv__bubble-text {
+    padding-block: rclamp(12, 10);
+    padding-inline: rclamp(20, 16);
+    border-radius: rclamp(16, 12);
+    background-color: v.$color-accent;
+    color: v.$color-white;
+    font-family: v.$font-round;
+    font-size: rclamp(16, 13);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(10);
+      padding-inline: vw-sp(16);
+      border-radius: vw-sp(12);
+      font-size: vw-sp(14);
+    }
+  }
+
+  .Mv__board {
+    grid-area: board;
+    margin-block-start: rclamp(4);
+    padding-block: rclamp(28, 20);
+    padding-inline: rclamp(28, 20);
+    border: 2px solid v.$color-sand-dark;
+    border-radius: rclamp(24, 16);
+    background-color: v.$color-white;
+    box-shadow: 0 rclamp(16) rclamp(32) rgba(v.$color-main-dark, 0.1);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(4);
+      padding-block: vw-sp(20);
+      padding-inline: vw-sp(16);
+      border-radius: vw-sp(16);
+    }
+  }
+
+  .Mv__board-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: rclamp(12);
+    padding-block-end: rclamp(14, 12);
+    border-block-end: 2px solid v.$color-sand;
+
+    @include m.mq(sp) {
+      gap: vw-sp(10);
+      padding-block-end: vw-sp(12);
+    }
+  }
+
+  .Mv__board-title {
+    font-family: v.$font-round;
+    font-size: rclamp(18, 15);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(16);
+    }
+  }
+
+  .Mv__board-count {
+    padding-block: rclamp(4, 3);
+    padding-inline: rclamp(12, 10);
+    border-radius: 999px;
+    background-color: v.$color-accent-light;
+    color: v.$color-accent;
+    font-size: rclamp(13, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(3);
+      padding-inline: vw-sp(10);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mv__task {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: rclamp(14, 10);
+    padding-block: rclamp(14, 10);
+
+    @include m.mq(sp) {
+      gap: vw-sp(10);
+      padding-block: vw-sp(12);
+    }
+
+    & + & {
+      border-block-start: 1px dashed v.$color-line;
+    }
+  }
+
+  .Mv__task-check {
+    display: grid;
+    place-items: center;
+    width: rclamp(26, 22);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: v.$color-main;
+    color: v.$color-white;
+    font-size: rclamp(13, 11);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      width: vw-sp(24);
+      font-size: vw-sp(12);
+    }
+  }
+
+  .Mv__task-name {
+    font-size: rclamp(15, 13);
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: line-through;
+    text-decoration-color: rgba(v.$color-main, 0.6);
+    text-decoration-thickness: 2px;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(14);
+    }
+  }
+
+  .Mv__task-result {
+    margin-block-start: rclamp(2);
+    color: v.$color-text-sub;
+    font-size: rclamp(12, 11);
+    line-height: 1.5;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(2);
+      font-size: vw-sp(11);
+    }
+  }
+
+  .Mv__task-ai,
+  .Mv__task-auto {
+    padding-block: rclamp(3, 2);
+    padding-inline: rclamp(10, 8);
+    border-radius: 999px;
+    font-size: rclamp(11, 10);
+    font-weight: 700;
+    white-space: nowrap;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(2);
+      padding-inline: vw-sp(8);
+      font-size: vw-sp(10);
+    }
+  }
+
+  .Mv__task-ai {
+    background-color: v.$color-main-light;
+    color: v.$color-main-dark;
+  }
+
+  .Mv__task-auto {
+    background-color: v.$color-accent-light;
+    color: v.$color-accent;
+  }
+
+  .Mv__board-foot {
+    margin-block-start: rclamp(6);
+    padding-block: rclamp(12, 10);
+    padding-inline: rclamp(16, 12);
+    border-radius: rclamp(12, 10);
+    background-color: v.$color-sand;
+    color: v.$color-main-dark;
+    font-size: rclamp(14, 12);
+    font-weight: 700;
+    text-align: center;
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(4);
+      padding-block: vw-sp(10);
+      padding-inline: vw-sp(12);
+      border-radius: vw-sp(10);
+      font-size: vw-sp(13);
+    }
+  }
+
+  .Mv__target {
+    grid-area: target;
+    margin-block-start: rclamp(24);
+
+    @include m.mq(sp) {
+      margin-block-start: vw-sp(20);
+    }
+  }
+
+  .Mv__target-title {
+    color: v.$color-text-sub;
+    font-size: rclamp(13, 12);
+    font-weight: 700;
+
+    @include m.mq(sp) {
+      font-size: vw-sp(12);
+    }
+  }
+
+  // 業種タグは文字数がバラバラで折り返しが必要なため flex-wrap を使用
+  .Mv__target-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rclamp(8);
+    margin-block-start: rclamp(10);
+
+    @include m.mq(sp) {
+      gap: vw-sp(6);
+      margin-block-start: vw-sp(8);
+    }
+  }
+
+  .Mv__target-item {
+    padding-block: rclamp(4, 3);
+    padding-inline: rclamp(14, 10);
+    border: 1px solid v.$color-sand-dark;
+    border-radius: 999px;
+    background-color: v.$color-white;
+    font-size: rclamp(13, 11);
+    font-weight: 500;
+
+    @include m.mq(sp) {
+      padding-block: vw-sp(4);
+      padding-inline: vw-sp(10);
+      font-size: vw-sp(12);
+    }
   }
 }

@@ -549,59 +549,6 @@ body.is-fixed {
     padding: 4.2666666667vw;
   }
 }
-.Mock .Mock__item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "text tag";
-  align-items: center;
-  gap: max(0.4rem, 0.8333333333vw);
-  padding-block: max(0.625rem, 0.9722222222vw);
-  border-block-end: 1px dashed #e8dfd1;
-}
-@media screen and (max-width: 767px) {
-  .Mock .Mock__item {
-    gap: 2.6666666667vw;
-    padding-block: 3.2vw;
-  }
-}
-.Mock .Mock__text {
-  grid-area: text;
-  font-size: max(0.75rem, 0.9722222222vw);
-  line-height: 1.6;
-}
-@media screen and (max-width: 767px) {
-  .Mock .Mock__text {
-    font-size: 3.4666666667vw;
-  }
-}
-.Mock .Mock__tag {
-  grid-area: tag;
-  padding-block: max(0.1875rem, 0.2777777778vw);
-  padding-inline: max(0.5rem, 0.8333333333vw);
-  border-radius: 999px;
-  font-size: max(0.6875rem, 0.8333333333vw);
-  font-weight: 700;
-  white-space: nowrap;
-}
-@media screen and (max-width: 767px) {
-  .Mock .Mock__tag {
-    padding-block: 0.8vw;
-    padding-inline: 2.6666666667vw;
-    font-size: 2.9333333333vw;
-  }
-}
-.Mock .Mock__tag-blue {
-  background-color: #e4eefb;
-  color: #2f5f9e;
-}
-.Mock .Mock__tag-orange {
-  background-color: #fbeedd;
-  color: #a2672b;
-}
-.Mock .Mock__tag-green {
-  background-color: #e3f1ef;
-  color: #1f6f6b;
-}
 .Mock .Mock__status {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1019,7 +966,262 @@ body.is-fixed {
   }
 }
 .Mv .Mv__visual {
+  display: grid;
   grid-area: visual;
+  grid-template-areas: "bubble" "board" "target";
+}
+.Mv .Mv__bubble {
+  display: grid;
+  grid-area: bubble;
+  justify-self: end;
+  justify-items: center;
+  margin-inline-end: max(1.0666666667rem, 2.2222222222vw);
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__bubble {
+    margin-inline-end: 5.3333333333vw;
+  }
+}
+.Mv .Mv__bubble::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-inline: max(0.4375rem, 0.5555555556vw) solid transparent;
+  border-block-start: max(0.5rem, 0.6944444444vw) solid #1f6f6b;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__bubble::after {
+    border-inline-width: 1.8666666667vw;
+    border-block-start-width: 2.1333333333vw;
+  }
+}
+.Mv .Mv__bubble-text {
+  padding-block: max(0.625rem, 0.8333333333vw);
+  padding-inline: max(1rem, 1.3888888889vw);
+  border-radius: max(0.75rem, 1.1111111111vw);
+  background-color: #1f6f6b;
+  color: #fff;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: max(0.8125rem, 1.1111111111vw);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__bubble-text {
+    padding-block: 2.6666666667vw;
+    padding-inline: 4.2666666667vw;
+    border-radius: 3.2vw;
+    font-size: 3.7333333333vw;
+  }
+}
+.Mv .Mv__board {
+  grid-area: board;
+  margin-block-start: max(0.1333333333rem, 0.2777777778vw);
+  padding-block: max(1.25rem, 1.9444444444vw);
+  padding-inline: max(1.25rem, 1.9444444444vw);
+  border: 2px solid #ecdcc3;
+  border-radius: max(1rem, 1.6666666667vw);
+  background-color: #fff;
+  box-shadow: 0 max(0.5333333333rem, 1.1111111111vw) max(1.0666666667rem, 2.2222222222vw) rgba(162, 103, 43, 0.1);
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__board {
+    margin-block-start: 1.0666666667vw;
+    padding-block: 5.3333333333vw;
+    padding-inline: 4.2666666667vw;
+    border-radius: 4.2666666667vw;
+  }
+}
+.Mv .Mv__board-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: max(0.4rem, 0.8333333333vw);
+  padding-block-end: max(0.75rem, 0.9722222222vw);
+  border-block-end: 2px solid #f7efe2;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__board-head {
+    gap: 2.6666666667vw;
+    padding-block-end: 3.2vw;
+  }
+}
+.Mv .Mv__board-title {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: max(0.9375rem, 1.25vw);
+  font-weight: 700;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__board-title {
+    font-size: 4.2666666667vw;
+  }
+}
+.Mv .Mv__board-count {
+  padding-block: max(0.1875rem, 0.2777777778vw);
+  padding-inline: max(0.625rem, 0.8333333333vw);
+  border-radius: 999px;
+  background-color: #e3f1ef;
+  color: #1f6f6b;
+  font-size: max(0.6875rem, 0.9027777778vw);
+  font-weight: 700;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__board-count {
+    padding-block: 0.8vw;
+    padding-inline: 2.6666666667vw;
+    font-size: 3.2vw;
+  }
+}
+.Mv .Mv__task {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: max(0.625rem, 0.9722222222vw);
+  padding-block: max(0.625rem, 0.9722222222vw);
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__task {
+    gap: 2.6666666667vw;
+    padding-block: 3.2vw;
+  }
+}
+.Mv .Mv__task + .Mv .Mv__task {
+  border-block-start: 1px dashed #e8dfd1;
+}
+.Mv .Mv__task-check {
+  display: grid;
+  place-items: center;
+  width: max(1.375rem, 1.8055555556vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #c9853f;
+  color: #fff;
+  font-size: max(0.6875rem, 0.9027777778vw);
+  font-weight: 700;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__task-check {
+    width: 6.4vw;
+    font-size: 3.2vw;
+  }
+}
+.Mv .Mv__task-name {
+  font-size: max(0.8125rem, 1.0416666667vw);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: line-through;
+  text-decoration-color: rgba(201, 133, 63, 0.6);
+  text-decoration-thickness: 2px;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__task-name {
+    font-size: 3.7333333333vw;
+  }
+}
+.Mv .Mv__task-result {
+  margin-block-start: max(0.0666666667rem, 0.1388888889vw);
+  color: #6b645b;
+  font-size: max(0.6875rem, 0.8333333333vw);
+  line-height: 1.5;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__task-result {
+    margin-block-start: 0.5333333333vw;
+    font-size: 2.9333333333vw;
+  }
+}
+.Mv .Mv__task-ai,
+.Mv .Mv__task-auto {
+  padding-block: max(0.125rem, 0.2083333333vw);
+  padding-inline: max(0.5rem, 0.6944444444vw);
+  border-radius: 999px;
+  font-size: max(0.625rem, 0.7638888889vw);
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__task-ai,
+  .Mv .Mv__task-auto {
+    padding-block: 0.5333333333vw;
+    padding-inline: 2.1333333333vw;
+    font-size: 2.6666666667vw;
+  }
+}
+.Mv .Mv__task-ai {
+  background-color: #fbeedd;
+  color: #a2672b;
+}
+.Mv .Mv__task-auto {
+  background-color: #e3f1ef;
+  color: #1f6f6b;
+}
+.Mv .Mv__board-foot {
+  margin-block-start: max(0.2rem, 0.4166666667vw);
+  padding-block: max(0.625rem, 0.8333333333vw);
+  padding-inline: max(0.75rem, 1.1111111111vw);
+  border-radius: max(0.625rem, 0.8333333333vw);
+  background-color: #f7efe2;
+  color: #a2672b;
+  font-size: max(0.75rem, 0.9722222222vw);
+  font-weight: 700;
+  text-align: center;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__board-foot {
+    margin-block-start: 1.0666666667vw;
+    padding-block: 2.6666666667vw;
+    padding-inline: 3.2vw;
+    border-radius: 2.6666666667vw;
+    font-size: 3.4666666667vw;
+  }
+}
+.Mv .Mv__target {
+  grid-area: target;
+  margin-block-start: max(0.8rem, 1.6666666667vw);
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__target {
+    margin-block-start: 5.3333333333vw;
+  }
+}
+.Mv .Mv__target-title {
+  color: #6b645b;
+  font-size: max(0.75rem, 0.9027777778vw);
+  font-weight: 700;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__target-title {
+    font-size: 3.2vw;
+  }
+}
+.Mv .Mv__target-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(0.2666666667rem, 0.5555555556vw);
+  margin-block-start: max(0.3333333333rem, 0.6944444444vw);
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__target-list {
+    gap: 1.6vw;
+    margin-block-start: 2.1333333333vw;
+  }
+}
+.Mv .Mv__target-item {
+  padding-block: max(0.1875rem, 0.2777777778vw);
+  padding-inline: max(0.625rem, 0.9722222222vw);
+  border: 1px solid #ecdcc3;
+  border-radius: 999px;
+  background-color: #fff;
+  font-size: max(0.6875rem, 0.9027777778vw);
+  font-weight: 500;
+}
+@media screen and (max-width: 767px) {
+  .Mv .Mv__target-item {
+    padding-block: 1.0666666667vw;
+    padding-inline: 2.6666666667vw;
+    font-size: 3.2vw;
+  }
 }
 
 .Worry {

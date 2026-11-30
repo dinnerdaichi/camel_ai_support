@@ -62,63 +62,6 @@
     }
   }
 
-  // 一覧
-  .Mock__item {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "text tag";
-    align-items: center;
-    gap: rclamp(12);
-    padding-block: rclamp(14, 10);
-    border-block-end: 1px dashed v.$color-line;
-
-    @include m.mq(sp) {
-      gap: vw-sp(10);
-      padding-block: vw-sp(12);
-    }
-  }
-
-  .Mock__text {
-    grid-area: text;
-    font-size: rclamp(14, 12);
-    line-height: 1.6;
-
-    @include m.mq(sp) {
-      font-size: vw-sp(13);
-    }
-  }
-
-  .Mock__tag {
-    grid-area: tag;
-    padding-block: rclamp(4, 3);
-    padding-inline: rclamp(12, 8);
-    border-radius: 999px;
-    font-size: rclamp(12, 11);
-    font-weight: 700;
-    white-space: nowrap;
-
-    @include m.mq(sp) {
-      padding-block: vw-sp(3);
-      padding-inline: vw-sp(10);
-      font-size: vw-sp(11);
-    }
-  }
-
-  .Mock__tag-blue {
-    background-color: #e4eefb;
-    color: #2f5f9e;
-  }
-
-  .Mock__tag-orange {
-    background-color: v.$color-main-light;
-    color: v.$color-main-dark;
-  }
-
-  .Mock__tag-green {
-    background-color: v.$color-accent-light;
-    color: v.$color-accent;
-  }
-
   .Mock__status {
     display: grid;
     grid-template-columns: auto 1fr;
